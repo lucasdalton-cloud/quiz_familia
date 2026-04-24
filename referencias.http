@@ -1,0 +1,46 @@
+### 1. Criar um Formulário
+POST http://localhost:3000/formularios
+Content-Type: application/json
+
+{
+  "nome_formulario": "Curiosidades sobre mim",
+  "nome_aluno": "Lucas Patrick"
+}
+
+### 2. Criar Primeira Questão
+POST http://localhost:3000/questoes
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "pergunta": "Minha ideia de profissão pro meu futuro?",
+  "opcao_a": "Pedreiro",
+  "opcao_b": "Medico",
+  "opcao_c": "Dev",
+  "opcao_d": "Pugilista",
+  "resposta_correta": "C"
+}
+
+### 3. Listar Formulários (O pai vai ver essa lista)
+GET http://localhost:3000/formularios
+
+### 4. Buscar as questões para responder
+GET http://localhost:3000/formularios/1/questoes
+
+### 5. Pai enviando a resposta (Criar tentativa)
+POST http://localhost:3000/tentativas
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "nome_parente": "Gilberto (Pai)",
+  "respostas": [
+    {
+      "questao_id": 1,
+      "resposta": "D"
+    }
+  ]
+}
+
+### 6. Mostrar o Ranking do formulário
+GET http://localhost:3000/formularios/1/ranking
